@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XSS Learning Lab</title>
+</head>
+<body>
+  <h1>Mon laboratoire XSS</h1>
+  <p>Bienvenue dans mon laboratoire de cybersécurité éthique.</p>
+
+  <h2>Test de saisie</h2>
+  <input id="message" type="text" placeholder="Écris un message">
+  <button onclick="tester()">Tester</button>
+
+  <p id="resultat"></p>
+
+  <script>
+    function tester() {
+      const message = document.getElementById("message").value;
+      document.getElementById("resultat").textContent = message;
+    }
+  </script>
+</body>
+</html>
