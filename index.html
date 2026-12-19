@@ -3,45 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XSS Learning Lab</title>
+  <title>XSS Learning Lab — Missions</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    input { padding: 0.5rem; width: 70%; }
-    button { padding: 0.5rem 1rem; cursor: pointer; }
-    #resultat { background: #f4f4f4; border: 1px solid #ddd; border-radius: 6px; padding: 0.75rem; min-height: 1.5rem; word-break: break-word; }
-    code { background: #eee; padding: 0.1rem 0.3rem; border-radius: 4px; }
-    .note { color: #444; font-size: 0.95rem; }
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    button { padding: 0.5rem 1rem; cursor: pointer; margin: 0.25rem 0.25rem 0.25rem 0; border-radius: 8px; border: 1px solid #ccc; background: #111; color: #fff; font-weight: 600; }
+    code { background: #eee; padding: 0.1rem 0.3rem; border-radius: 4px; word-break: break-all; }
+    .mission { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+    .vuln { border: 1px solid #d9534f; border-radius: 8px; padding: 0.75rem; margin: 0.25rem 0 0.75rem; min-height: 1.5rem; word-break: break-word; }
+    .safe { border: 1px solid #2e9e5b; border-radius: 8px; padding: 0.75rem; margin-top: 0.25rem; min-height: 1.5rem; word-break: break-word; }
+    .label-vuln { color: #d9534f; font-weight: 700; font-size: 0.9rem; }
+    .label-safe { color: #2e9e5b; font-weight: 700; font-size: 0.9rem; }
+    .warn { background: #fff8e1; border: 1px solid #f0c040; border-radius: 8px; padding: 0.75rem; }
   </style>
 </head>
 <body>
   <h1>Mon laboratoire XSS</h1>
   <p>Bienvenue dans mon laboratoire de cybersécurité éthique.</p>
+  <p class="warn">⚠️ Laboratoire éducatif : tests uniquement en local et sur des plateformes autorisées, jamais sur de vrais sites sans autorisation.</p>
 
-  <h2>Test de saisie</h2>
-  <p class="note">
-    Écris un message, même du HTML comme <code>&lt;b&gt;salut&lt;/b&gt;</code>,
-    puis clique sur Tester. Le message s'affiche en texte brut, sans être exécuté :
-    c'est la protection apportée par <code>textContent</code>.
-  </p>
-  <input id="message" type="text" placeholder="Écris un message">
-  <button onclick="tester()">Tester</button>
+  <p>Chaque mission injecte le même payload de deux façons :
+  en <strong>vulnérable</strong> avec <code>innerHTML</code> (le navigateur interprète),
+  et en <strong>sécurisé</strong> avec <code>textContent</code> (le navigateur affiche du texte brut).</p>
 
-  <p id="resultat"></p>
+  <div class="mission">
+    <h2>Mission 1 : Boké en vert et en grand</h2>
+    <p>Payload : <code>&lt;span style="color:green;font-size:30px"&gt;Boké&lt;/span&gt;</code></p>
+    <button onclick="injecter('m1', '<span style=&quot;color:green;font-size:30px&quot;>Boké</span>')">Injecter</button>
+    <div class="label-vuln">Vulnérable, innerHTML</div>
+    <div class="vuln" id="m1-vuln">En attente</div>
+    <div class="label-safe">Sécurisé, textContent</div>
+    <div class="safe" id="m1-safe">En attente</div>
+  </div>
 
-  <h2>Pourquoi c'est sécurisé ?</h2>
-  <p class="note">
-    Le code utilise <code>textContent</code> plutôt que <code>innerHTML</code>.
-    Avec <code>innerHTML</code>, le navigateur interpréterait le HTML saisi par
-    l'utilisateur, ce qui peut mener à une faille XSS. Avec <code>textContent</code>,
-    la saisie est toujours traitée comme du texte.
-  </p>
-  <p class="note">Laboratoire éducatif : tests uniquement en local et sur des plateformes autorisées.</p>
+  <div class="mission">
+    <h2>Mission 2 : les styles</h2>
+    <p>Essaie chaque balise : <code>&lt;b&gt;</code> gras, <code>&lt;i&gt;</code> italique,
+    <code>&lt;u&gt;</code> souligné, et la couleur avec <code>span</code> + <code>style</code>.</p>
+    <button onclick="injecter('m2', '<b>Boké en gras</b>')">Gras</button>
+    <button onclick="injecter('m2', '<i>Boké en italique</i>')">Italique</button>
+    <button onclick="injecter('m2', '<u>Boké souligné</u>')">Souligné</button>
+    <button onclick="injecter('m2', '<span style=&quot;color:red&quot;>Boké en rouge</span>')">Rouge</button>
+    <div class="label-vuln">Vulnérable, innerHTML</div>
+    <div class="vuln" id="m2-vuln">Choisis un style</div>
+    <div class="label-safe">Sécurisé, textContent</div>
+    <div class="safe" id="m2-safe">Choisis un style</div>
+  </div>
+
+  <div class="mission">
+    <h2>Mission 3 : l'attribut dangereux onerror</h2>
+    <p>Payload : <code>&lt;img src=x onerror="..."&gt;</code></p>
+    <p>L'image n'existe pas, son chargement échoue, et <code>onerror</code> exécute le JavaScript.
+    Personne ne clique : le code se lance tout seul en affichant la page.</p>
+    <button onclick="injecterOnerror()">Injecter</button>
+    <div class="label-vuln">Vulnérable, innerHTML</div>
+    <div class="vuln" id="m3-vuln">En attente</div>
+    <div class="label-safe">Sécurisé, textContent</div>
+    <div class="safe" id="m3-safe">En attente</div>
+  </div>
+
+  <h2>Ce qu'il faut retenir</h2>
+  <p>Toute la XSS tient dans une différence : <strong>interpréter</strong> ou <strong>afficher</strong>.
+  Avec <code>innerHTML</code>, le navigateur interprète ce que l'utilisateur écrit, y compris les attributs
+  d'événement comme <code>onerror</code>. Avec <code>textContent</code>, il l'affiche en texte brut, sans danger.</p>
 
   <script>
-    function tester() {
-      const message = document.getElementById("message").value;
-      // textContent : affichage en texte brut, aucune interprétation HTML.
-      document.getElementById("resultat").textContent = message;
+    function injecter(mission, payload) {
+      document.getElementById(mission + '-vuln').innerHTML = payload;
+      document.getElementById(mission + '-safe').textContent = payload;
+    }
+    function injecterOnerror() {
+      var payload = '<img src=x onerror="this.parentNode.style.background=\'#ffe3e3\';this.parentNode.innerHTML=\'JavaScript exécuté par onerror\'">';
+      document.getElementById('m3-vuln').innerHTML = payload;
+      document.getElementById('m3-safe').textContent = payload;
     }
   </script>
 </body>
