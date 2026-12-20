@@ -4,17 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>XSS Learning Lab — Missions</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    button { padding: 0.5rem 1rem; cursor: pointer; margin: 0.25rem 0.25rem 0.25rem 0; border-radius: 8px; border: 1px solid #ccc; background: #111; color: #fff; font-weight: 600; }
-    code { background: #eee; padding: 0.1rem 0.3rem; border-radius: 4px; word-break: break-all; }
-    .mission { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
-    .vuln { border: 1px solid #d9534f; border-radius: 8px; padding: 0.75rem; margin: 0.25rem 0 0.75rem; min-height: 1.5rem; word-break: break-word; }
-    .safe { border: 1px solid #2e9e5b; border-radius: 8px; padding: 0.75rem; margin-top: 0.25rem; min-height: 1.5rem; word-break: break-word; }
-    .label-vuln { color: #d9534f; font-weight: 700; font-size: 0.9rem; }
-    .label-safe { color: #2e9e5b; font-weight: 700; font-size: 0.9rem; }
-    .warn { background: #fff8e1; border: 1px solid #f0c040; border-radius: 8px; padding: 0.75rem; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <h1>Mon laboratoire XSS</h1>
@@ -28,7 +18,7 @@
   <div class="mission">
     <h2>Mission 1 : Boké en vert et en grand</h2>
     <p>Payload : <code>&lt;span style="color:green;font-size:30px"&gt;Boké&lt;/span&gt;</code></p>
-    <button onclick="injecter('m1', '<span style=&quot;color:green;font-size:30px&quot;>Boké</span>')">Injecter</button>
+    <button id="btn-m1">Injecter</button>
     <div class="label-vuln">Vulnérable, innerHTML</div>
     <div class="vuln" id="m1-vuln">En attente</div>
     <div class="label-safe">Sécurisé, textContent</div>
@@ -39,10 +29,10 @@
     <h2>Mission 2 : les styles</h2>
     <p>Essaie chaque balise : <code>&lt;b&gt;</code> gras, <code>&lt;i&gt;</code> italique,
     <code>&lt;u&gt;</code> souligné, et la couleur avec <code>span</code> + <code>style</code>.</p>
-    <button onclick="injecter('m2', '<b>Boké en gras</b>')">Gras</button>
-    <button onclick="injecter('m2', '<i>Boké en italique</i>')">Italique</button>
-    <button onclick="injecter('m2', '<u>Boké souligné</u>')">Souligné</button>
-    <button onclick="injecter('m2', '<span style=&quot;color:red&quot;>Boké en rouge</span>')">Rouge</button>
+    <button id="btn-m2-gras">Gras</button>
+    <button id="btn-m2-italique">Italique</button>
+    <button id="btn-m2-souligne">Souligné</button>
+    <button id="btn-m2-rouge">Rouge</button>
     <div class="label-vuln">Vulnérable, innerHTML</div>
     <div class="vuln" id="m2-vuln">Choisis un style</div>
     <div class="label-safe">Sécurisé, textContent</div>
@@ -54,7 +44,7 @@
     <p>Payload : <code>&lt;img src=x onerror="..."&gt;</code></p>
     <p>L'image n'existe pas, son chargement échoue, et <code>onerror</code> exécute le JavaScript.
     Personne ne clique : le code se lance tout seul en affichant la page.</p>
-    <button onclick="injecterOnerror()">Injecter</button>
+    <button id="btn-m3">Injecter</button>
     <div class="label-vuln">Vulnérable, innerHTML</div>
     <div class="vuln" id="m3-vuln">En attente</div>
     <div class="label-safe">Sécurisé, textContent</div>
@@ -66,16 +56,6 @@
   Avec <code>innerHTML</code>, le navigateur interprète ce que l'utilisateur écrit, y compris les attributs
   d'événement comme <code>onerror</code>. Avec <code>textContent</code>, il l'affiche en texte brut, sans danger.</p>
 
-  <script>
-    function injecter(mission, payload) {
-      document.getElementById(mission + '-vuln').innerHTML = payload;
-      document.getElementById(mission + '-safe').textContent = payload;
-    }
-    function injecterOnerror() {
-      var payload = '<img src=x onerror="this.parentNode.style.background=\'#ffe3e3\';this.parentNode.innerHTML=\'JavaScript exécuté par onerror\'">';
-      document.getElementById('m3-vuln').innerHTML = payload;
-      document.getElementById('m3-safe').textContent = payload;
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
