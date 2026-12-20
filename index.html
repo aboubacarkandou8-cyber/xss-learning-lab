@@ -51,6 +51,18 @@
     <div class="safe" id="m3-safe">En attente</div>
   </div>
 
+  <div class="mission">
+    <h2>Mission 4 : champ libre, à toi d'injecter</h2>
+    <p>Écris ce que tu veux, texte ou code, puis injecte.
+    Compare la case rouge et la case verte.</p>
+    <input id="m4-input" type="text" placeholder="Écris ton payload ici" style="width:100%;padding:0.5rem;border-radius:8px;border:1px solid #ccc;">
+    <button id="btn-m4">Injecter</button>
+    <div class="label-vuln">Vulnérable, innerHTML</div>
+    <div class="vuln" id="m4-vuln">En attente</div>
+    <div class="label-safe">Sécurisé, textContent</div>
+    <div class="safe" id="m4-safe">En attente</div>
+  </div>
+
   <h2>Ce qu'il faut retenir</h2>
   <p>Toute la XSS tient dans une différence : <strong>interpréter</strong> ou <strong>afficher</strong>.
   Avec <code>innerHTML</code>, le navigateur interprète ce que l'utilisateur écrit, y compris les attributs

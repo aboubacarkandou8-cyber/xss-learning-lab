@@ -25,3 +25,8 @@ document.getElementById('btn-m2-rouge').addEventListener('click', function () {
   injecter('m2', '<span style="color:red">Boké en rouge</span>');
 });
 document.getElementById('btn-m3').addEventListener('click', injecterOnerror);
+
+document.getElementById('btn-m4').addEventListener('click', function () {
+  var payload = document.getElementById('m4-input').value;
+  injecter('m4', payload);
+});
