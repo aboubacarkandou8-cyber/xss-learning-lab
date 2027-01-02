@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSRF — Simulation</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:700px;margin:20px auto;padding:16px;line-height:1.5}
+button{padding:12px 16px;margin:8px 0;font-size:16px}
+.boite{border:1px solid #ccc;border-radius:12px;padding:16px;margin:16px 0}
+</style>
+</head>
+<body>
+<h1>CSRF — Simulation sans danger</h1>
+<p>Faux compte de test. Prénom actuel : <strong id="prenom">Tēmpa</strong></p>
+
+<div class="boite">
+<h2>Version vulnérable</h2>
+<p>Pas de jeton CSRF. Le faux site malveillant peut changer le prénom.</p>
+<button id="attaqueVulnerable">Site malveillant : changer le prénom</button>
+</div>
+
+<div class="boite">
+<h2>Version protégée</h2>
+<p>Avec jeton CSRF secret. Le faux site malveillant ne connaît pas le jeton.</p>
+<button id="attaqueProtegee">Site malveillant : essayer de changer</button>
+<p id="resultat"></p>
+</div>
+
+<button id="reset">Remettre le prénom Tēmpa</button>
+
+<script>
+const prenom = document.getElementById('prenom');
+const resultat = document.getElementById('resultat');
+const jetonSecret = 'jeton-secret-du-vrai-site';
+
+document.getElementById('attaqueVulnerable').addEventListener('click', () => {
+  prenom.textContent = 'Pirate';
+  resultat.textContent = 'Version vulnérable : le prénom a changé sans ton accord.';
+});
+
+document.getElementById('attaqueProtegee').addEventListener('click', () => {
+  const jetonEnvoye = '';
+  if (jetonEnvoye !== jetonSecret) {
+    resultat.textContent = 'Version protégée : demande bloquée, jeton CSRF absent ou faux.';
+    return;
+  }
+  prenom.textContent = 'Pirate';
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  prenom.textContent = 'Tēmpa';
+  resultat.textContent = '';
+});
+</script>
+</body>
+</html>
