@@ -34,6 +34,17 @@ Note simple de mes deux premières leçons Hacker101, expliquées en français a
 - Exemple : https://example.com et https://autre.com ne sont pas la même origine, car le domaine change.
 - https://example.com et http://example.com ne sont pas la même origine non plus, car le protocole change.
 
+## Écrire de bons rapports
+
+- Trouver une faille, c'est seulement la moitié du travail. L'autre moitié, c'est l'expliquer clairement.
+- Titre clair : la faille, l'endroit et le danger. Exemple : « XSS réfléchi dans la barre de recherche permet d'exécuter du JavaScript ».
+- Description : ce qui se passe, sur quelle page, qui peut le faire.
+- Étapes pour reproduire : étape 1, étape 2, étape 3, pour que l'équipe puisse refaire le test.
+- Preuve : capture d'écran, lien de test ou exemple qui montre la faille.
+- Impact : ce qu'un attaquant peut faire en vrai, par exemple voler une session ou agir à la place d'un utilisateur.
+- Correction proposée : par exemple nettoyer ce que l'utilisateur écrit avant de l'afficher, ou utiliser `textContent` pour le XSS.
+- Un mauvais rapport dit seulement « Il y a un XSS ». Un bon rapport montre où, comment et pourquoi c'est dangereux.
+
 ## À retenir
 
 Je ne dois pas tout retenir par cœur. Je dois comprendre les idées, puis pratiquer petit à petit, seulement sur mes propres laboratoires ou des plateformes autorisées.
